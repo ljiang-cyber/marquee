@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>滚动条动画</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+    }
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      background: black;
+      padding: 8px 0;
+    }
+    .track {
+      display: flex;
+      width: max-content;
+      animation: scroll 12s linear infinite;
+    }
+    .group {
+      flex-shrink: 0;
+    }
+    .group a {
+      font-family: 'Inter', sans-serif;
+      font-size: 50px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 0 20px;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (max-width: 768px) {
+      .group a {
+        font-size: 32px;
+        padding: 0 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee">
+    <div class="track">
+      <div class="group">
+        <a href="#">PROJECT 01 — PROJECT 01 — PROJECT 01 —</a>
+      </div>
+      <div class="group">
+        <a href="#">PROJECT 01 — PROJECT 01 — PROJECT 01 —</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
